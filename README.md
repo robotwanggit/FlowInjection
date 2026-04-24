@@ -61,6 +61,28 @@ inject_hook_proc clear  ?targetSpec?
 
 Note: `replace` is a mode of `add`, not a standalone operation.
 
+### `replace` body helper: `hook_call_original`
+
+Inside an `add replace` body, use `hook_call_original` to invoke the original command/proc safely.
+
+```tcl
+hook_call_original ?arg1 arg2 ...?
+```
+
+- With arguments: calls original with provided args.
+- Without arguments: calls original with current `hook_args`.
+- Valid only inside an active hook body.
+- Intended for command/proc hooks.
+
+Recommended pattern:
+
+```tcl
+inject_hook_proc add replace {place_opt_design} {
+    set new_args [concat $hook_args {-new_added_arguments}]
+    return [hook_call_original {*}$new_args]
+}
+```
+
 ---
 
 ## 3. Target Syntax
